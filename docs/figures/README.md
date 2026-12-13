@@ -1,4 +1,4 @@
-# TC Health in figures
+# TC Health Risk in figures
 
 [Study design](#study-design) · [Wind model](#cyclone-winds) · [Exposure](#older-adults-exposed-to-cyclone-winds) · [Scenarios](#present-climate-and-midcentury)
 
@@ -32,4 +32,4 @@ The left map sums exposure over ten years in person-years. The ten maps on the r
 
 The maps compare a present-climate baseline with 2020 population and a midcentury scenario with projected 2050 population. Both use the same 2020 hospital assets and physician supply. The curves compare regional exposure and annual aggregate hospital losses. The pink line is the mean across four climate models. Shading spans their minimum and maximum.
 
-[Full size](climate-scenarios.png) · [Model estimates](../../data/models.csv) · [Return levels](../../data/return_periods.csv) · [Back to TC Health](../../)
+[Full size](climate-scenarios.png) · [Model estimates](../../data/models.csv) · [Return levels](../../data/return_periods.csv) · [Back to TC Health Risk](../../)
