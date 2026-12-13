@@ -1,37 +1,54 @@
-# 中国沿海城市热带气旋风灾与医疗服务供给
+# TC Health
 
-[![复现检查](https://github.com/ZengjunGuo/China_TC_Health_Replication/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ZengjunGuo/China_TC_Health_Replication/actions/workflows/ci.yml)
+**Tropical cyclone risk and hospital resources in coastal China**
 
-2015—2024 年中国沿海 52 城的历史分析采用 CMA 最佳路径和 H08 风场。现状与中叶风险评估采用五套 STORM 事件目录。中叶结果按给定人口和气候条件计算，医院配置固定在 2020 年。
+[City data](release/figure6_data/city_pressure_and_supply.csv) · [Annual estimates](release/figure3_data/annual_tc_medical_risk_2015_2024.csv) · [Climate scenarios](release/figure7_data/city_typology_by_climate_model.csv) · [Python](#compare-your-own-cities)
 
-## 复核主要结果
+Where do cyclone winds expose the most older adults, and how does the distribution of hospital physicians compare? TC Health brings together wind exposure, potential damage to general hospitals and physician supply for 52 coastal cities in China. Explore the 2015–2024 record or compare present and midcentury conditions using five synthetic cyclone catalogues.
 
-历史期 10 个复合承压城市占老年人口风灾暴露的 23.4%、综合医院固定资产潜在直接损失的 59.2%，医师供给份额为 12.8%。[方法与数据依据](METHODS.md)给出逐年折算公式、四个地方统计对照和表 3。现状气候与中叶情景下的复合承压城市分别为 15 城和 20 城。
+## Explore the data
 
-在仓库根目录使用 Python 3.12。
+| Question | Open a table |
+|---|---|
+| Which cities face high exposure and high hospital loss rates? | [City profiles](release/figure6_data/city_pressure_and_supply.csv) |
+| How does exposure change from year to year? | [Annual exposure and hospital losses](release/figure3_data/annual_tc_medical_risk_2015_2024.csv) |
+| How much do climate models differ for one city? | [City estimates by model](release/figure7_data/city_typology_by_climate_model.csv) |
+| What levels of regional loss are associated with rare events? | [Hospital losses by return period](release/figure7_data/return_period_loss.csv) |
+
+Exposure counts residents aged 65 or older in areas where winds reach 17.2 m/s at least once during a year. Estimated losses cover direct damage to general hospital fixed assets, in constant 2020 CNY. The climate scenarios keep hospitals and physician supply at 2020 levels.
+
+## Compare your own cities
+
+Install from GitHub with Python 3.10 or later.
 
 ```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r environment/requirements-health-validation.txt
-make ci-review PYTHON=python
-python 05_src/paper_pipeline/release/check_supply.py --package --table build/table3.csv
+python -m pip install git+https://github.com/ZengjunGuo/tc-health.git
 ```
 
-最后一条命令按城市代码重算区位熵、类型和三列份额，导出未取整的表 3。导出文件需使用新路径。验证无需下载年鉴、风场或行政边界。
+`risk_profile` works with any set of cities. Give it one row per city from the same period, a consistent currency and a common wind threshold. These illustrative values show the required inputs.
 
-## 数据与代码
+```python
+import pandas as pd
+from tc_health import risk_profile
 
-| 入口 | 用途 |
-|---|---|
-| [论文数据](release/paper_data/README.md) | 47 张登记表、数据字典、情景和来源 |
-| [绘图数据](release/README.md) | 图 3、5b、6、7 的取数和交叉检查 |
-| [历史实证](05_src/paper_pipeline/historical/historical_dag.csv) | H01—H19 的入口、输入、输出和依赖 |
-| [情景分析](05_src/paper_pipeline/code_registry.csv) | 格网、人口、风场、影响、变化归因和发布校验 |
-| [复算条件](REPRODUCIBILITY.md) | 从已有数据重算的命令及外部输入 |
+sample = pd.DataFrame({
+    "city": ["A", "B", "C"],
+    "population_65plus": [10000, 12000, 8000],
+    "exposed_65plus": [4200, 1300, 500],
+    "hospital_assets_cny": [1.2e8, 1.5e8, 0.8e8],
+    "hospital_loss_cny": [2.5e6, 0.6e6, 0.4e6],
+    "physicians": [150, 220, 130],
+})
+result = risk_profile(sample)
+print(result[["city", "exposure_lq", "loss_lq", "support_lq", "profile"]])
+```
 
-[自动检查记录](https://github.com/ZengjunGuo/China_TC_Health_Replication/actions/workflows/ci.yml)覆盖随附数据的完整性、表 3 复算、图表间数值一致性和医疗资源处理测试。完整风场重算另需原始轨迹及模型环境。
+The three location quotients compare each city with the group. An exposure quotient of 2 means twice the regional exposure rate. The loss quotient compares losses per unit of hospital assets in the same way. A support quotient of 0.5 means the city has half as many physicians per exposed resident as the group as a whole.
 
-## 数据获取与使用
+By default, the compound profile identifies cities with exposure and loss quotients above 1.05 and a support quotient below 0.95. Calculate the quotients before filtering cities so that the reference group stays the same. Where exposure is zero, the support quotient is undefined.
 
-本仓库提供复现代码、派生表和绘图数据。原始年鉴、医院点位、轨迹文件、人口栅格与行政界线请从各自来源获取。仓库未另行授予再分发许可。
+## Work with the models
+
+[Wind fields](05_src/hazard/) · [Population exposure](05_src/exposure_population/) · [Hospital resources](05_src/health/) · [Climate scenarios](05_src/future_scenario/) · [Figures](05_src/visualization/)
+
+[Analysis tables](release/paper_data/) are available directly. Running the models from original inputs requires tracks, hospital locations, yearbooks, boundaries and population rasters from their respective providers.
