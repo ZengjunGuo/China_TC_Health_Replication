@@ -1,58 +1,62 @@
-# 综合医院医师供给与风灾压力
+# Measuring cyclone risk and physician supply
 
-研究覆盖 2015—2024 年中国沿海 52 城。53 城来源名单中，三沙市缺少连续统计资料，未进入计算。历史期采用 CMA 最佳路径和经最大风速半径修正的 H08 风场。现状与中叶风险使用 STORM 独立合成事件目录。损失按 2020 年不变价计算，表示综合医院固定资产潜在直接损失。
+The study covers 52 coastal cities in China. Sansha was excluded from the original 53-city frame because it lacked a continuous statistical series. [City codes](release/paper_data/metadata/study_cities.csv) link the geographic units to the source records.
 
-## 城市年度供给
+## Wind and exposure
 
-以城市当年全市执业（助理）医师数为基数，按全国同年综合医院执业（助理）医师占全部医疗卫生机构同类医师的比例估算城市综合医院医师数。2015—2016 年城市年鉴中的“医生数”按全市口径处理。全国比例来自数据年次年版卫生统计年鉴表 2-1-2，使用同一职业列。
+The historical analysis uses China Meteorological Administration best tracks for 2015–2024. An hourly Holland (2008) wind model uses the radius of maximum wind from satellite observations where available and a calibrated relationship elsewhere. Of the 284 tracks, 89 reach 17.2 m/s in at least one cell intersecting a study city.
 
-$$
-r_t=G_t/T_t,\qquad \widehat G_{it}=D_{it}r_t,\qquad
-s_i=\frac{\sum_{t=2015}^{2024}\widehat G_{it}}{\sum_j\sum_{t=2015}^{2024}\widehat G_{jt}}.
-$$
+Exposure counts residents aged 65 or older in the annual union of grid cells reaching the threshold. A resident exposed to two storms in a year contributes once. Adding yearly counts across the decade gives person-years. The Python function `read_cities` divides the ten-year totals by ten. The [annual table](release/paper_data/historical/study_area_annual_impacts.csv) also includes residents aged 80 and older.
 
-其中 $D_{it}$ 为城市医师总数，$G_t$ 和 $T_t$ 分别为全国综合医院和全部医疗卫生机构的医师数。计算全程保留小数，十年累计量以医师人年表示。$s_i$ 为该市占 52 城医师人年的份额。估算隐含各城市综合医院医师占比接近当年全国比例的假设。
+## General hospitals
 
-以 [2020 年全国数据](https://www.nhc.gov.cn/mohwsbwstjxxzx/tjtjnj/202305/03b91f308f7843e681e70c63e86781ff/files/1740022548902_91015.pdf#page=26) 为例，综合医院、医院和全部医疗卫生机构分别有 1,589,521、2,282,574 和 4,085,689 名执业（助理）医师。全市总数的折算系数为 1,589,521 / 4,085,689，约 38.9046%。现状和中叶情景统一使用 2020 年的配置，52 城估计合计 342,026.30 人。同一年各市使用相同系数，计算相对份额时系数约去。十年汇总中各年的系数不同，须先逐年折算。
+Potential direct loss combines wind intensity, estimated hospital fixed assets and CLIMADA’s regional tropical cyclone damage function for mainland China. Values are in constant 2020 CNY. These estimates describe physical assets. They do not measure hospital closures or patient outcomes.
 
-床位按省份、年份和原表机构范围折算。2015—2016 年以医院及卫生院床位合计为分母，之后采用医院床位。综合医院床位估计数与每床固定资产用于构建资产代理量。床位系数和医师系数各自计算。
+We estimate general hospital beds using the provincial share for each year. In 2015–2016 the source covers hospitals and health centres together. Later years use hospital beds. Beds and fixed assets per bed determine the asset proxy.
 
-## 原表与独立核对
+To estimate physicians in general hospitals, multiply the citywide count of licensed physicians and assistant physicians by the national fraction working in general hospitals in the same year. Both counts in the fraction use the same occupational definition. The denominator includes all healthcare institutions. The 2015 and 2016 city yearbooks report the input as doctors.
 
-- [嘉兴市 2018 年分机构总表](https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2778/site/attach/0/4b6d8167b9ea43f7828147ad4b3bc1dc.pdf#page=1)列出 82 家医院、23,050 张医院床位和 12,340 名全市医师。
-- 《三亚统计年鉴 2025》[表 13-5](https://tjj.sanya.gov.cn/tjjsite/attachment/2025nj/2025-256.png)和[表 13-6](https://tjj.sanya.gov.cn/tjjsite/attachment/2025nj/2025-257.png)支持 2024 年 3,911 名全市医师和 4,410 张医院床位。
-- 比例估计的统计依据见 [Singh 等（1994），式 6.6](https://www150.statcan.gc.ca/n1/pub/12-001-x/1994001/article/14436-eng.pdf#page=8)。[WHO 卫生人力账户手册，指标 1–06](https://iris.who.int/bitstream/handle/10665/259360/9789241513111-eng.pdf#page=37)说明分机构占比的分母范围。全国比例应用于各市是本研究的估算假设。
+For example, the [2020 national table](https://www.nhc.gov.cn/mohwsbwstjxxzx/tjtjnj/202305/03b91f308f7843e681e70c63e86781ff/files/1740022548902_91015.pdf#page=26) reports 1,589,521 physicians in general hospitals out of 4,085,689 across all institutions. Applying the 38.9046% share gives an estimated 342,026 across the 52 cities. Within a year the national factor cancels from city shares. Across years we apply the appropriate factor first, then sum physician-years. This [ratio estimate](https://www150.statcan.gc.ca/n1/pub/12-001-x/1994001/article/14436-eng.pdf#page=8) assumes the national fraction approximates each city’s fraction. [WHO workforce definitions](https://iris.who.int/bitstream/handle/10665/259360/9789241513111-eng.pdf#page=37) describe the institutional denominator.
 
-嘉兴市另有四年综合医院分项实数。下表以同年全市总数估算，误差按未取整的估计值计算。四年平均绝对百分比误差为 1.97%，反映嘉兴这四次对照的结果。
+### Local source checks
 
-| 数据年与原表 | 全市医师 | 综合医院实数 | 估计值，四舍五入到人 | 相对偏差 |
+[Jiaxing’s 2018 table](https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2778/site/attach/0/4b6d8167b9ea43f7828147ad4b3bc1dc.pdf#page=1) records 82 hospitals, 23,050 hospital beds and 12,340 citywide physicians. Sanya’s 2025 yearbook reports 4,410 hospital beds and 3,911 citywide physicians for 2024 in [Table 13-5](https://tjj.sanya.gov.cn/tjjsite/attachment/2025nj/2025-256.png) and [Table 13-6](https://tjj.sanya.gov.cn/tjjsite/attachment/2025nj/2025-257.png).
+
+Jiaxing reports general hospital physicians separately in four years. The mean absolute percentage error across those four comparisons is 1.97%, calculated before rounding.
+
+| Year and source | Citywide | General hospitals | Estimate | Relative error |
 |---|---:|---:|---:|---:|
 | [2018](https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2778/site/attach/0/4b6d8167b9ea43f7828147ad4b3bc1dc.pdf#page=1) | 12,340 | 4,920 | 4,964 | +0.89% |
 | [2021](https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3104/site/attach/0/b5f54da523e04a83ad8855322b8a6a2e.pdf#page=1) | 17,729 | 6,694 | 6,842 | +2.22% |
 | [2022](https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3104/site/attach/0/5c7e29e4d36e4336bb8e91056631f1d7.pdf#page=1) | 20,366 | 7,792 | 7,780 | −0.16% |
 | [2023](https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3104/site/attach/0/4b67965a3ae046a08819c5dead2293c8.pdf#page=1) | 22,351 | 8,665 | 8,266 | −4.60% |
 
-## 区位熵和分型
+## City profiles
 
-历史期各市 65 岁及以上人口每年在风速达到 17.2 m/s 的格网内按事件并集计数，再逐年累计。以城市占全区的份额计算三项区位熵。
+A location quotient compares a city’s share of one measure with its share of another. Each share uses the same cities and period.
 
-| 指标 | 分子 | 分母 |
+| Quotient | Numerator | Denominator |
 |---|---|---|
-| 人群暴露 | 老年人口暴露份额 | 老年人口人年份额 |
-| 资产损失 | 医院资产损失份额 | 同期医院资产存量之和的份额 |
-| 供给支撑 | 综合医院医师人年份额 | 老年人口暴露份额 |
+| Exposure | Share of exposed older residents | Share of older residents |
+| Loss | Share of potential hospital losses | Share of hospital assets |
+| Support | Share of general hospital physicians | Share of exposed older residents |
 
-暴露或损失区位熵大于 1.05 表示相应压力偏高，供给区位熵小于 0.95 表示供给受限。两个端点归入参照区间。两项压力均未偏高时归为低影响型。有偏高压力且供给未受限时归为供给支撑型。供给受限时，按暴露、损失或二者同时偏高区分其余类型。盘锦市历史暴露为零，供给区位熵留空，压力判定归入低影响型。图 6b 仅在着色时将上限截到 2。
+Exposure and loss are elevated above 1.05. Support is low below 0.95. Both endpoints belong to the reference band. Panjin has no historical exposure, so its support quotient is undefined. Neither pressure is elevated there.
 
-| 历史类型 | 城市数 | 老年人口暴露份额 | 资产损失份额 | 医师供给份额 |
-|---|---:|---:|---:|---:|
-| 低影响型 | 22 | 20.6% | 2.7% | 42.4% |
-| 人群暴露主导型 | 13 | 42.8% | 13.6% | 25.1% |
-| 供给支撑型 | 7 | 13.3% | 24.5% | 19.8% |
-| 复合承压型 | 10 | 23.4% | 59.2% | 12.8% |
+| Profile | Interpretation | Cities in 2015–2024 |
+|---|---|---:|
+| `low_pressure` | Neither exposure nor loss is elevated | 22 |
+| `supported` | At least one pressure is elevated and support is at least 0.95 | 7 |
+| `exposure` | Only exposure is elevated and support is low | 13 |
+| `asset_loss` | Only loss is elevated and support is low | 0 |
+| `compound` | Both are elevated and support is low | 10 |
 
-各列独立四舍五入。图 7 先取四模式组成量的算术平均，再计算城市份额、区位熵与类别。现状与中叶的复合承压城市分别为 15 和 20 个。
+The ten cities in the last group account for 23.4% of older adults’ exposure, 59.2% of potential loss and 12.8% of physician supply. The first two quotients compare rates. The support quotient describes the relative distribution of physicians, with no clinical staffing threshold implied.
 
-## 验证
+## Present climate and midcentury
 
-`make validate-supply` 按城市代码重建表 3，并检查图 3、5、6、7 和论文数据包。具备项目中间数据时，`make check-supply-inputs` 还会从 520 条原市级记录和全国分机构表重算，每年检查表号、年份、机构层级及匹配键。
+Each STORM catalogue spans 10,000 synthetic years. The baseline pairs present climate with [WorldPop](https://data.worldpop.org/) population estimates for 2020. The midcentury analysis uses four future climate models. [Zhang et al.](https://doi.org/10.6084/m9.figshare.24229933.v2) provide 2050 city totals and ages under the F2-M3 pathway. [Chen et al.](https://doi.org/10.1038/s41597-020-0421-y) provide the relative distribution within cities. Hospital assets and physicians remain fixed at their 2020 configuration.
+
+We average the component quantities across the four models before calculating the city quotients. The compound profile applies to 15 cities in the baseline and 20 at midcentury. These are conditional risk estimates. Differences between the ten-year historical average and the synthetic baseline also reflect the different event samples and population inputs.
+
+[Methods and parameters](release/paper_data/metadata/method_parameters.csv) · [Scenario definitions](release/paper_data/metadata/scenario_definitions.csv) · [Inputs and models](REPRODUCIBILITY.md)

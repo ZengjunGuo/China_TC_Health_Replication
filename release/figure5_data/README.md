@@ -1,28 +1,5 @@
-# 图5b合作制图数据　2015—2024年期间损失率
+# Hospital asset loss rates
 
-## 正式口径
+The [city table](fig05b_city_period_loss_rate_2015_2024.csv) ranks 52 cities by cumulative potential loss divided by the sum of annual hospital asset stocks, 2015–2024. A year with more assets carries more weight. Monetary values are in constant 2020 CNY.
 
-城市期间损失率 = 2015—2024年累计综合医院固定资产潜在直接损失 ÷ 同期各年度综合医院固定资产之和。
-
-它等于以各年度资产规模为权重的年度损失率加权平均，不是10个年度损失率的算术平均，也不是“累计损失 ÷ 十年平均资产存量”。
-
-## 制图字段
-
-- 直接使用 `period_loss_rate_percent` 绘制图5b；该字段的单位已经是 `%`，不得再次乘100。
-- 若改用 `period_loss_rate`，才乘100一次。
-- 用文本字段 `city_code` 与 `03_clean/boundaries/city_52_boundary.gpkg` 连接，不按城市名称连接。
-- 图5b色标建议为0—0.80%，标题和色标统一写“期间损失率（%）”。
-- 图5c仍画逐年值，但右轴和图例应写“年度损失率（%）”。
-
-## 核对值
-
-- 共 52 城，其中 13 城期间损失率为零。
-- 研究区 2015—2024 年累计潜在直接损失为 18.29372268 亿元。
-- 研究区期间损失率为 0.06457112%。
-
-## 文件
-
-- `fig05b_city_period_loss_rate_2015_2024.csv`：合作作者直接制图主表。
-- `qa_fig05b_city_period_loss_rate_2015_2024.csv`：行数、公式、极值和总量核查。
-
-数据源：`release/paper_data/historical/city_period_impacts_and_diagnostics.csv`。
+The [checks](qa_fig05b_city_period_loss_rate_2015_2024.csv) record the source digest, units and totals.
