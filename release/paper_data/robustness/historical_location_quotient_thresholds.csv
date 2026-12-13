@@ -1,0 +1,5 @@
+﻿location_quotient_tolerance,core_compound_city_count,exposure_support_mismatch_city_count,asset_support_mismatch_city_count
+0.0,11,24,11
+0.01,10,24,10
+0.05,10,23,10
+0.1,10,22,10

@@ -1,0 +1,27 @@
+{
+  "package_version": "2026.12.12-1",
+  "built_at_utc": "2026-12-12T17:04:32+00:00",
+  "checks": {
+    "historical_years_10": true,
+    "historical_cities_52": true,
+    "historical_core_cities_10": true,
+    "baseline_grid_relations_5904": true,
+    "midcentury_grid_relations_5904": true,
+    "wind_probability_rows_29520": true,
+    "midcentury_models_4": true,
+    "midcentury_city_rows_208": true,
+    "midcentury_region_rows_12": true,
+    "future_common_core_cities_17": true,
+    "no_longer_core_cities_2": true,
+    "cross_population_model_stable_cities_12": true,
+    "transition_rows_52": true,
+    "driver_study_rows_12": true,
+    "driver_city_rows_624": true,
+    "source_qa_all_pass": true,
+    "facts_unique": true,
+    "historical_loss_2020_constant_rmb": true
+  },
+  "checks_passed": 18,
+  "checks_total": 18,
+  "all_pass": true
+}

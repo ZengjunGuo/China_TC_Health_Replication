@@ -1,0 +1,14 @@
+{
+  "package_id": "china_tc_health_paper_data",
+  "version": "2026.12.12-1",
+  "metadata_schema_version": 2,
+  "built_at_utc": "2026-12-12T17:04:32+00:00",
+  "paper_scope": "2015-2024 empirical analysis and mid-century conditional scenarios",
+  "portable_root": ".",
+  "external_data_root_token": "CHINA_TC_HEALTH_T9_DATA",
+  "source_analysis_qa": {
+    "storm": "23/23",
+    "scenario_change": "24/24",
+    "drivers": "19/19"
+  }
+}

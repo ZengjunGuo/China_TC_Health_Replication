@@ -1,0 +1,11 @@
+# Direct dependencies imported by the 11 registered model stages.
+# This is a provisional input specification, not a validated lock file.
+-r requirements-release.txt
+climada==6.1.0
+geopandas>=1.0,<2
+h5py>=3.10,<4
+psutil>=5.9,<8
+pyogrio>=0.9,<1
+rasterio>=1.3,<2
+scipy>=1.12,<2
+shapely>=2.0,<3

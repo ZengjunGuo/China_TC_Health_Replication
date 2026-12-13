@@ -1,0 +1,40 @@
+name: lightweight-reproducibility
+
+"on":
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  code-and-release-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: environment/requirements-validation.txt
+      - name: Install the validation environment
+        run: python -m pip install -r environment/requirements-validation.txt
+      - name: Run public-boundary and lightweight reproducibility checks
+        run: make ci PYTHON=python
+
+  health-chain-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: environment/requirements-health-validation.txt
+      - name: Install the portable health-chain test environment
+        run: python -m pip install -r environment/requirements-health-validation.txt
+      - name: Run the H10-H13 synthetic regressions
+        run: make test-health PYTHON=python

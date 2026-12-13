@@ -1,0 +1,3 @@
+# Release builders use the validation stack plus HDF5 access for Figure 7.
+-r requirements-validation.txt
+h5py==3.11.0

@@ -1,0 +1,12 @@
+﻿check,value
+source_sha256,0b16297a4346c6a8655469f9d5ae63015bf044cb2a2e10984562ceea903f8592
+n_rows,52
+n_unique_cities,52
+n_missing_required,0
+n_zero_loss_rate,13
+max_formula_absolute_error,9.6710833785707e-17
+total_potential_loss_100m_rmb_2020,18.29372267924656
+total_asset_stock_sum_100m_rmb_2020,28331.122807957807
+study_area_period_loss_rate_percent,0.0645711177889078
+highest_city,海口市
+highest_period_loss_rate_percent,0.79895249840342

@@ -1,0 +1,15 @@
+﻿fact_id,paper_section,statement_zh,value,unit,status,source_table,interpretation_note
+H01,历史影响,65岁及以上人口年均风灾暴露人数,15574342.311345425,人/年,paper_ready,historical/study_area_annual_impacts.csv,
+H02,历史影响,65岁及以上人口十年合并风灾暴露率,0.45300976684455385,比例,paper_ready,historical/study_area_annual_impacts.csv,
+H03,历史影响,综合医院固定资产潜在直接损失累计值,1829372267.9246564,2020年不变价人民币元,paper_ready,historical/study_area_annual_impacts.csv,潜在直接损失代理估计，不是实际灾情损失或服务中断损失。
+H04,城市格局,历史核心复合错配城市共10个：舟山市、台州市、莆田市、泉州市、江门市、湛江市、茂名市、汕尾市、阳江市、海口市,10,城市,paper_ready,historical/city_period_impacts_and_diagnostics.csv,
+F01,本世纪中叶情景,四个气候模式下年均65岁及以上人口风灾暴露范围,40529581.524851--45121675.148060,人/年,paper_ready,midcentury/study_area_metrics_by_climate_model.csv,
+F02,本世纪中叶情景,四个气候模式下综合医院固定资产期望年损失范围,360801717.376752--494624657.620226,2020年不变价人民币元/年,paper_ready,midcentury/study_area_metrics_by_climate_model.csv,
+F03,城市格局,四个未来气候模式共同识别17个核心复合错配城市：宁波市、温州市、舟山市、台州市、福州市、厦门市、莆田市、泉州市、漳州市、宁德市、深圳市、珠海市、汕头市、惠州市、汕尾市、潮州市、揭阳市,17,城市,paper_ready,comparison/city_transition_stability.csv,
+F04,城市演变,持续为核心复合错配的城市数,13,城市,paper_ready,comparison/city_transition_stability.csv,
+F05,城市演变,本世纪中叶新进入核心复合错配的城市数,4,城市,paper_ready,comparison/city_transition_stability.csv,
+F06,城市演变,本世纪中叶不再满足核心复合错配判据的城市数,2,城市,paper_ready,comparison/city_transition_stability.csv,
+F07,城市演变,类型对气候模式敏感的城市数,4,城市,paper_ready,comparison/city_transition_stability.csv,
+F08,城市格局,在三种人口假定和四个气候模式下均满足核心复合错配判据的城市共12个：温州市、台州市、福州市、厦门市、莆田市、泉州市、漳州市、深圳市、汕头市、汕尾市、潮州市、揭阳市,12,城市,paper_ready,robustness/population_assumption_city_stability.csv,高稳定性子集，不等同于未来核心城市总数。
+F09,重现水平,综合医院固定资产单次事件损失100年重现水平的四模式中位数,1753084987.7525432,2020年不变价人民币元,paper_ready,midcentury/return_period_metrics_ensemble.csv,严格OEP：每个合成年内最大单次事件损失。
+M01,作用机制,气候状态与城市老龄率变化的交互作用范围,4554291.966764--7578428.798700,人/年,paper_ready,drivers/exposure_driver_effects_study_area.csv,在本世纪中叶人口规模和空间分布下计算。

@@ -1,0 +1,6 @@
+﻿scenario_id,climate_state,population_state,hospital_resource_state,role,definition
+empirical_2015_2024,observed_2015_2024,annual_2015_2024,annual_2015_2024,historical_empirical,CMA best tracks and annual empirical exposure/loss for 2015-2024.
+baseline_2020,present_climate,baseline_2020,2020_constant_configuration,scenario_baseline,STORM present-climate catalogue combined with the 2020 population grid.
+midcentury_main,midcentury_climate,midcentury_city_projection_spatially_downscaled,2020_constant_configuration,main_scenario,Four STORM future-climate catalogues combined with city-level mid-century population projections and within-city spatial weights.
+midcentury_age_rate_sensitivity,midcentury_climate,midcentury_provincial_age_rate_sensitivity,2020_constant_configuration,population_sensitivity,City totals and spatial weights retained; provincial future age rates substituted.
+midcentury_population_source_sensitivity,midcentury_climate,midcentury_gridded_population_source_sensitivity,2020_constant_configuration,population_sensitivity,Alternative gridded total and older-population source used throughout.

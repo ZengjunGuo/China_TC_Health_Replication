@@ -1,0 +1,24 @@
+{
+  "release_id": "china_tc_health_figure7_data",
+  "version": "2026.12.12-1",
+  "built_at_utc": "2026-12-12T17:04:35+00:00",
+  "decision_id": "D113",
+  "ensemble_statistic": "component_arithmetic_mean",
+  "location_quotient_reference_band": [
+    0.95,
+    1.05
+  ],
+  "return_period_years": [
+    2,
+    500
+  ],
+  "return_period_curve": {
+    "exposure": "annual union of grid cells with wind >= 17.2 m/s",
+    "loss": "annual aggregate hospital fixed-asset loss (AEP)",
+    "future_line": "four-model arithmetic mean",
+    "range": "model minimum to maximum"
+  },
+  "reference_workbook_path": "07_paper/图7合作绘图资料/图7四联图绘图数据.xlsx",
+  "reference_workbook_sha256": "0e703bcf68d4a0a6222d94bbbfae6d201fb4d7cf00faa4fd5778f9f52ff9848a",
+  "reference_workbook_verified_at_build": true
+}

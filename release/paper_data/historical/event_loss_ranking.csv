@@ -1,0 +1,21 @@
+﻿sid,name,season,start_time,end_time,max_wind_mps,general_hospital_fixed_asset_modeled_direct_loss_rmb_2020,count_city_overlap_ge_17p2,count_city_overlap_ge_32p7,price_basis,loss_interpretation
+CMA20240012,YAGI,2024,2024-09-01 00:00:00,2024-09-08 12:00:00,68.1762466430664,353456014.67412156,30988,8755,2020 constant RMB,general_hospital_fixed_asset_potential_direct_loss_proxy
+CMA20230010,SAOLA,2023,2023-08-23 00:00:00,2023-09-04 00:00:00,65.1444091796875,262289599.49809155,69097,17689,2020 constant RMB,general_hospital_fixed_asset_potential_direct_loss_proxy
+CMA20190012,LEKIMA,2019,2019-08-03 18:00:00,2019-08-14 12:00:00,60.25482177734375,183398738.2830483,149242,18704,2020 constant RMB,general_hospital_fixed_asset_potential_direct_loss_proxy
+CMA20160016,MERANTI,2016,2016-09-09 00:00:00,2016-09-17 06:00:00,58.86019515991211,173213261.978816,39594,18741,2020 constant RMB,general_hospital_fixed_asset_potential_direct_loss_proxy
+CMA20240014,BEBINCA,2024,2024-09-09 12:00:00,2024-09-18 12:00:00,42.151939392089844,124912719.79856849,36471,8142,2020 constant RMB,general_hospital_fixed_asset_potential_direct_loss_proxy
+CMA20170014,HATO,2017,2017-08-19 18:00:00,2017-08-25 00:00:00,60.86731719970703,123548075.45185317,47893,16123,2020 constant RMB,general_hospital_fixed_asset_potential_direct_loss_proxy
+CMA20230005,TALIM,2023,2023-07-13 06:00:00,2023-07-18 18:00:00,46.916927337646484,92969190.10815024,58676,23716,2020 constant RMB,general_hospital_fixed_asset_potential_direct_loss_proxy
+CMA20150023,Mujigae,2015,2015-09-30 18:00:00,2015-10-05 00:00:00,60.17119216918945,92664183.65177678,41489,15783,2020 constant RMB,general_hospital_fixed_asset_potential_direct_loss_proxy
+CMA20230006,DOKSURI,2023,2023-07-20 12:00:00,2023-07-31 00:00:00,56.416255950927734,87082431.21713246,40958,14231,2020 constant RMB,general_hospital_fixed_asset_potential_direct_loss_proxy
+CMA20220014,Muifa,2022,2022-09-06 06:00:00,2022-09-16 21:00:00,52.158042907714844,42740597.50697271,91636,10837,2020 constant RMB,general_hospital_fixed_asset_potential_direct_loss_proxy
+CMA20180026,MANGKHUT,2018,2018-09-07 00:00:00,2018-09-17 12:00:00,56.49162292480469,39606471.48727658,59457,22579,2020 constant RMB,general_hospital_fixed_asset_potential_direct_loss_proxy
+CMA20240004,GAEMI,2024,2024-07-19 00:00:00,2024-07-28 00:00:00,49.780067443847656,30719367.329243354,48262,11402,2020 constant RMB,general_hospital_fixed_asset_potential_direct_loss_proxy
+CMA20150010,Linfa,2015,2015-07-01 18:00:00,2015-07-09 18:00:00,48.8374137878418,29245021.2214561,53725,16648,2020 constant RMB,general_hospital_fixed_asset_potential_direct_loss_proxy
+CMA20220003,Chaba,2022,2022-06-29 00:00:00,2022-07-07 12:00:00,46.18413543701172,27896556.392949104,71903,14875,2020 constant RMB,general_hospital_fixed_asset_potential_direct_loss_proxy
+CMA20160006,NIDA,2016,2016-07-29 12:00:00,2016-08-03 00:00:00,44.042747497558594,23721437.040187616,42499,10977,2020 constant RMB,general_hospital_fixed_asset_potential_direct_loss_proxy
+CMA20230016,KOINU,2023,2023-09-29 00:00:00,2023-10-09 18:00:00,50.9075927734375,17249268.692725483,43805,2763,2020 constant RMB,general_hospital_fixed_asset_potential_direct_loss_proxy
+CMA20210008,In-fa,2021,2021-07-16 12:00:00,2021-07-31 00:00:00,40.569847106933594,15290194.119907552,91823,4752,2020 constant RMB,general_hospital_fixed_asset_potential_direct_loss_proxy
+CMA20200008,Higos,2020,2020-08-16 06:00:00,2020-08-19 15:00:00,40.388580322265625,15279787.46171805,31355,4468,2020 constant RMB,general_hospital_fixed_asset_potential_direct_loss_proxy
+CMA20200004,Hagupit,2020,2020-07-31 18:00:00,2020-08-12 00:00:00,43.170066833496094,11627893.795310093,49202,7692,2020 constant RMB,general_hospital_fixed_asset_potential_direct_loss_proxy
+CMA20160024,HAIMA,2016,2016-10-14 12:00:00,2016-10-22 18:00:00,50.43989181518555,10986022.31583757,34061,9797,2020 constant RMB,general_hospital_fixed_asset_potential_direct_loss_proxy

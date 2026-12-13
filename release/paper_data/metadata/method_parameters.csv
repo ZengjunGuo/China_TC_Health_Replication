@@ -1,0 +1,19 @@
+﻿parameter,value,unit,note
+study_period,2015-2024,year,historical empirical analysis
+study_city_count,52,city,fixed study sample
+hazard_type,tropical_cyclone_wind_disaster,text,only wind disaster is modelled
+storm_catalogue_years,10000,synthetic years per catalogue,five catalogues retained separately
+storm_catalogue_count,5,catalogues,one present-climate and four future-climate catalogues
+storm_track_timestep,1,hour,3-hour STORM tracks resampled to 1 hour
+wind_field_model,Holland 2008,text,parametric wind-field model
+maximum_eye_distance,1000,km,wind calculation distance
+storm_grid_resolution,0.1,degree,city-intersecting grid
+storm_grid_unique_cells,5228,grid cells,unique wind-field cells
+city_grid_relations,5904,relations,city and grid-cell intersections
+wind_threshold_low,17.2,m/s,annual exposure threshold
+wind_threshold_mid,24.5,m/s,annual exposure threshold
+wind_threshold_high,32.7,m/s,annual exposure threshold
+loss_price_basis,2020 constant RMB,text,hospital fixed-asset loss
+location_quotient_reference_lower,0.95,ratio,main classification band
+location_quotient_reference_upper,1.05,ratio,main classification band
+medical_support_indicator,general_hospital_physicians,text,beds excluded to avoid duplication with the asset construction

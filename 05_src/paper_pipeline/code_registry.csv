@@ -1,0 +1,17 @@
+stage_id,scientific_role,stable_entrypoint,validated_backend,status,normal_rerun_required
+01,build study grid,inputs/build_study_grid.py,05_src/future_scenario/build_study_grid.py,canonical_entrypoint_no_current_rerun,no
+02,build 2020 hospital resources and assets,inputs/build_health_resource_grid.py,05_src/future_scenario/build_health_resource_grid.py,canonical_entrypoint_no_current_rerun,no
+03,extract city population projection; WorldPop backcast is optional post-stage QA,inputs/prepare_city_population_projection.py,05_src/future_scenario/prepare_city_population_projection.py,canonical_entrypoint,no
+04,build within-city population weights; legacy-grid comparison is optional post-stage QA,inputs/build_population_spatial_weights.py,05_src/future_scenario/build_population_spatial_weights.py,canonical_entrypoint,no
+05,build mid-century population grid,inputs/build_midcentury_population_grid.py,05_src/future_scenario/build_midcentury_population_grid.py,canonical_entrypoint,no
+06,build 2020 population grid,inputs/build_baseline_population_grid.py,05_src/future_scenario/build_baseline_population_grid.py,canonical_entrypoint,no
+07,compute one STORM catalogue block,storm/compute_catalogue_wind_loss.py,05_src/future_scenario/compute_storm_catalogue_block.py,frozen_validated_kernel,no
+08,run or resume STORM catalogues,storm/run_catalogues.py,05_src/future_scenario/run_storm_catalogues.py,frozen_validated_kernel,no
+09,estimate scenario impacts,analysis/compute_scenario_impacts.py,05_src/future_scenario/compute_scenario_impacts.py,frozen_validated_kernel,no
+10,compare baseline and mid-century,analysis/compare_baseline_midcentury.py,05_src/future_scenario/compare_baseline_midcentury.py,frozen_validated_kernel,no
+11,decompose exposure drivers,analysis/decompose_exposure_drivers.py,05_src/future_scenario/decompose_exposure_drivers.py,frozen_validated_kernel,no
+12,build paper data release,release/build_paper_data.py,,canonical_entrypoint,yes
+13,validate paper data release,release/validate_paper_data.py,,canonical_entrypoint,yes
+14,compare a rebuilt release with the reference,release/compare_paper_data.py,,canonical_entrypoint,no
+15,build Figure 7 data release,figures/build_figure7_data.py,,canonical_entrypoint,yes
+16,validate Figure 7 data release,figures/validate_figure7_data.py,,canonical_entrypoint,yes

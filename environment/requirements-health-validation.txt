@@ -1,0 +1,6 @@
+# Portable dependencies for the synthetic H10-H13 health-chain regressions.
+# These tests do not require CLIMADA or undistributed research data.
+-r requirements-validation.txt
+geopandas==1.1.1
+shapely==2.0.5
+Pillow==10.4.0
