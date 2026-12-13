@@ -26,5 +26,5 @@ __pycache__/
 *.gpkg
 *.tif
 
-# Local package builds
 *.egg-info/
+.ipynb_checkpoints/

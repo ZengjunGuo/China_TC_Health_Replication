@@ -1,0 +1,9 @@
+﻿artifact,role,status,allowed_use,replacement
+data/analysis,paper data release 2026.12.12-1,current_authoritative_release,manuscript fact checking and release validation; redistribution requires rights review,
+data/figures/annual,Figure 3 fixed plotting data,current_authoritative_figure_data,Figure 3 deterministic rendering and validation; redistribution requires rights review,
+workflows/pipeline,paper code root,current_authoritative,reproduction and package release,
+workflows/pipeline/code_registry.csv,registered execution order,current_authoritative,reproduction and entrypoint audit,
+workflows/pipeline/historical/historical_dag.csv,historical H01-H19 execution registry,current_authoritative,reconstruct and audit the historical raw-to-paper dependency chain,
+data/figures/scenarios,Figure 7 registered data release,current_authoritative_figure_data,Figure 7 typology and return-period plotting data; redistribution requires rights review,
+data/figures/loss_rates,period loss rates,current_authoritative_figure_data,Figure 5 validation; redistribution requires rights review,
+data/figures/city_profiles,historical pressure and physician support,current_authoritative_figure_data,Figure 6 validation; redistribution requires rights review,

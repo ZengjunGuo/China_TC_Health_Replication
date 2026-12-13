@@ -18,10 +18,10 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: environment/requirements-validation.txt
+          cache-dependency-path: workflows/environment/requirements-validation.txt
       - name: Install the validation environment
-        run: python -m pip install -r environment/requirements-validation.txt
-      - name: Test models and cross-check tables
+        run: python -m pip install -r workflows/environment/requirements-validation.txt
+      - name: Check numerical methods and datasets
         run: make ci PYTHON=python
 
   hospital-resources:
@@ -33,9 +33,9 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: environment/requirements-health-validation.txt
+          cache-dependency-path: workflows/environment/requirements-health-validation.txt
       - name: Install the portable health-chain test environment
-        run: python -m pip install -r environment/requirements-health-validation.txt
+        run: python -m pip install -r workflows/environment/requirements-health-validation.txt
       - name: Test hospital resource estimates
         run: make test-health PYTHON=python
 
@@ -47,10 +47,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install TC Health
-        run: python -m pip install .
-      - name: Compare rates and location quotients with the published tables
-        run: python -m unittest discover -s tests -v
-      - name: Run the installed package outside the source tree
+      - name: Install the package and plotting tools
+        run: python -m pip install ".[plots]" "pandas<3" "numpy<2"
+      - name: Test city queries and compare the English tables with the source data
+        run: make test PYTHON=python
+      - name: Run the installed command outside the source tree
         working-directory: ${{ runner.temp }}
-        run: python "$GITHUB_WORKSPACE/examples/compare_cities.py" 440300
+        run: |
+          tc-health Shenzhen
+          python -c "import tc_health as tc; assert len(tc.models()) == 208"
+      - name: Draw the city comparison
+        run: make example PYTHON=python
