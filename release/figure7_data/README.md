@@ -1,28 +1,11 @@
-# 图7绘图数据
+# Climate scenarios
 
-图 7 采用 2020 年综合医院医师估算量。估算依据为当年全国综合医院医师占全部医疗卫生机构同类医师的比例。
-地图按以下方式计算。
-先对4个未来气候模式的老年人口暴露、综合医院固定资产潜在直接损失和医师供给等
-组成量取算术平均，再以52城总体为参照重新计算区位熵和类型。中叶复合承压型共 20 城。
+[City profiles](city_typology.csv) pair the present climate and 2020 population with a midcentury climate and 2050 population. Hospital resources are fixed at 2020 levels. The midcentury profile uses the arithmetic means of the component quantities across four models before calculating location quotients. [Individual models](city_typology_by_climate_model.csv) preserve the four estimates separately.
 
-## 文件
+The [exposure](return_period_exposure.csv) and [loss](return_period_loss.csv) curves span 2–500 years. Exposure is in people aged 65 and older. Annual aggregate hospital loss is in constant 2020 CNY. The minimum and maximum bound the four model estimates. The present-climate exposure curve uses the 2020 population.
 
-- `city_typology.csv`：当前风险基线和本世纪中叶集合均值下的52城类型。
-- `city_typology_by_climate_model.csv`：4个模式各自的城市组成量、区位熵和类型。
-- `return_period_exposure.csv`：2—500年老年人口暴露重现水平，单位为人。
-- `return_period_loss.csv`：2—500年医院固定资产年度累计潜在直接损失AEP，单位为2020年不变价人民币元。
-- `source_provenance.csv`：直接中间结果及其SHA-256。
-- `figure7_metadata.json`：口径、版本及投稿时工作簿的来源校验值。该校验仅用于追溯原图，不要求修订后的医师绝对量与原工作簿相同。
+[Input provenance](source_provenance.csv) · [Ensemble settings](figure7_metadata.json)
 
-曲线主线是4模式算术平均，范围是模式最小值—最大值，不是中位数或置信区间。
-当前暴露曲线使用单独校正的2020人口基线；不能用论文数据包中“现状气候+
-本世纪中叶人口”的控制表替代。
+The range across climate models describes variation among four projections. To study changes in climate alone, keep the population fixed across the comparison. To compare present and midcentury conditions, use the paired city table above.
 
-验证命令：
-
-```bash
-make validate-figure7
-```
-
-该命令校验本目录及其内部计算。完整曲线重建还需要5套10,000合成年序列和正式
-STORM分块；这些大型中间结果不随Git仓库分发。
+[Scenario methods](../../METHODS.md#present-climate-and-midcentury) · [Python examples](../../README.md#explore-a-city)

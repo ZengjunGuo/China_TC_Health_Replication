@@ -25,3 +25,6 @@ __pycache__/
 *.h5
 *.gpkg
 *.tif
+
+# Local package builds
+*.egg-info/
