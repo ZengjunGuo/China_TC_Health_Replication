@@ -1,6 +1,14 @@
 # TC Health in figures
 
-[Wind model](#cyclone-winds) · [Exposure](#older-adults-exposed-to-cyclone-winds) · [Hospital resources](#hospital-resources) · [Scenarios](#present-climate-and-midcentury) · [Study design](#study-design)
+[Study design](#study-design) · [Wind model](#cyclone-winds) · [Exposure](#older-adults-exposed-to-cyclone-winds) · [Scenarios](#present-climate-and-midcentury)
+
+## Study design
+
+[![From historical and synthetic cyclone tracks to wind fields, exposure, hospital damage and physician supply](study-design.png)](study-design.png)
+
+Annual wind footprints determine population exposure. Event footprints determine damage to hospital assets. City profiles compare these two pressures with the distribution of physicians.
+
+[Full size](study-design.png) · [Methods](../methods.md) · [Model workflows](../../workflows/)
 
 ## Cyclone winds
 
@@ -18,26 +26,10 @@ The left map sums exposure over ten years in person-years. The ten maps on the r
 
 [Full size](older-adult-exposure.png) · [Annual series](../../data/annual.csv) · [Exposure model](../../workflows/exposure_population/)
 
-## Hospital resources
-
-[![Shares of exposure, hospital asset losses and physician supply for ten coastal cities](../cities.svg)](../cities.svg)
-
-Each bar shows a city's share of the total across all 52 cities. A city can account for a large share of potential hospital damage even when relatively few older residents are exposed. The physician estimates cover general hospitals.
-
-[City data](../../data/cities.csv) · [Draw the chart](../../examples/compare_cities.py) · [City profiles](../methods.md#city-profiles)
-
 ## Present climate and midcentury
 
 [![City profiles in the baseline and midcentury scenarios and return levels for exposure and hospital asset loss](climate-scenarios.png)](climate-scenarios.png)
 
 The maps compare a present-climate baseline with 2020 population and a midcentury scenario with projected 2050 population. Both use the same 2020 hospital assets and physician supply. The curves compare regional exposure and annual aggregate hospital losses. The pink line is the mean across four climate models. Shading spans their minimum and maximum.
 
-[Full size](climate-scenarios.png) · [Model estimates](../../data/models.csv) · [Return levels](../../data/return_periods.csv)
-
-## Study design
-
-[![From historical and synthetic cyclone tracks to wind fields, exposure, hospital damage and physician supply](study-design.png)](study-design.png)
-
-Annual wind footprints determine population exposure. Event footprints determine damage to hospital assets. City profiles compare these two pressures with the distribution of physicians.
-
-[Full size](study-design.png) · [Methods](../methods.md) · [Model workflows](../../workflows/) · [Back to TC Health](../../)
+[Full size](climate-scenarios.png) · [Model estimates](../../data/models.csv) · [Return levels](../../data/return_periods.csv) · [Back to TC Health](../../)

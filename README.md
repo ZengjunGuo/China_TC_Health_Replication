@@ -2,13 +2,35 @@
 
 **Tropical cyclone risk and hospital resources in coastal China**
 
-[City data](data/cities.csv) · [Figures](docs/figures/) · [Python examples](examples/compare_cities.ipynb) · [Methods](docs/methods.md) · [Model workflows](workflows/) · [Tests](https://github.com/ZengjunGuo/tc-health/actions/workflows/ci.yml)
+[Quick start](#explore-a-city) · [City data](data/cities.csv) · [Notebook](examples/compare_cities.ipynb) · [Methods](docs/methods.md) · [Model workflows](workflows/) · [Figures](docs/figures/)
 
-Where are older people most exposed to cyclone winds, and how well does physician supply match that exposure? TC Health links wind fields to population and hospital data for **52 coastal cities in China**. Use the historical record (2015–2024) to compare cities, or explore how their risk changes under four midcentury climate projections.
+TC Health maps where tropical cyclone winds expose older residents and threaten hospitals in **52 coastal cities in China**. It compares those risks with the distribution of physicians in general hospitals, from the 2015–2024 historical record to projected conditions at midcentury.
 
-[![Coastal cities under present and midcentury conditions, with return levels for exposure and potential hospital damage](docs/figures/climate-scenarios.png)](docs/figures/climate-scenarios.png)
+## Study design
 
-With hospital resources held at 2020 levels, **15 cities in the baseline and 20 at midcentury** combine high exposure and loss rates with a low share of physicians relative to exposure. [Explore the scenarios](docs/figures/#present-climate-and-midcentury) · [Download return levels](data/return_periods.csv)
+[![Study design linking cyclone tracks and wind fields with population, hospital assets and physician supply](docs/figures/study-design.png)](docs/figures/study-design.png)
+
+Annual maximum winds determine how many older residents experience strong winds at least once a year. Individual storm footprints determine potential damage to hospital assets. The [city profiles](docs/methods.md#city-profiles) compare exposure and loss rates with the availability of physicians per exposed resident.
+
+## Wind field reconstruction and validation
+
+[![Holland wind field, cyclone tracks, mean annual maximum winds and validation against six stations](docs/figures/cyclone-winds.png)](docs/figures/cyclone-winds.png)
+
+We used the Holland (2008) model to reconstruct hourly winds from best tracks published by the China Meteorological Administration. The six station comparisons pair **523 observations** with modeled winds. Correlations range from 0.64 to 0.94 across the six storms. [Wind model](workflows/hazard/) · [Radius of maximum wind](workflows/windfield_refinement/)
+
+## Exposure of older adults
+
+[![Cumulative and annual exposure of residents aged 65 and older in coastal China, 2015–2024](docs/figures/older-adult-exposure.png)](docs/figures/older-adult-exposure.png)
+
+The annual maps count residents aged 65 or older where cyclone winds reached 17.2 m/s. The map on the left sums those counts over the decade in person-years. [Annual estimates](data/annual.csv)
+
+In ten cities, both the exposure rate and the hospital asset loss rate exceeded the regional benchmark, while the share of physicians fell below the share of exposed residents. Together these cities accounted for **23.4% of exposure, 59.2% of potential hospital losses and 12.8% of physicians**. [City estimates](data/cities.csv)
+
+## Present climate and midcentury
+
+[![City profiles and return levels for exposure and hospital losses under present and midcentury conditions](docs/figures/climate-scenarios.png)](docs/figures/climate-scenarios.png)
+
+With hospital assets and physician supply held at 2020 levels, **15 cities in the baseline and 20 at midcentury** meet the same criteria. The curves show how exposure and potential hospital losses vary with return period. The shaded bands span the four climate models. [Model estimates](data/models.csv) · [Return levels](data/return_periods.csv)
 
 ## Explore a city
 
@@ -42,17 +64,7 @@ models = tc.models().query("city == 'Zhanjiang'")
 print(models[["climate_model", "exposed_65plus", "hospital_loss_cny"]])
 ```
 
-[Use your own city data](docs/python.md#use-your-own-data) · [Plot the ten cities](examples/) · [Read the field guide](data/)
-
-## Where exposure and hospital losses diverge
-
-[![Annual and cumulative exposure among residents aged 65 and older in coastal China, 2015–2024](docs/figures/older-adult-exposure.png)](docs/figures/older-adult-exposure.png)
-
-Each annual map counts residents aged 65 or older in areas where cyclone winds reached 17.2 m/s. The map on the left sums these counts across the decade. [Wind fields and station observations](docs/figures/#cyclone-winds) · [Study design](docs/figures/#study-design)
-
-[![Ten cities account for 23.4% of exposure, 59.2% of potential hospital asset losses and 12.8% of physicians](docs/cities.svg)](examples/compare_cities.py)
-
-Haikou accounted for 16.2% of potential hospital damage but only 1.4% of exposure among older residents. Across the ten cities shown, the shares were **59.2% of potential losses, 23.4% of exposure and 12.8% of physicians**. [How the cities are selected](docs/methods.md#city-profiles)
+[Use your own city data](docs/python.md#use-your-own-data) · [Compare cities](examples/) · [Field definitions](data/)
 
 ## Data
 

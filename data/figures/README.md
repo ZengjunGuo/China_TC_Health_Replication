@@ -7,4 +7,4 @@
 | [City profiles](city_profiles/) | Exposure, loss and physician support quotients for 2015–2024 |
 | [Scenarios](scenarios/) | City profiles and regional return levels under present and midcentury conditions |
 
-For the overview chart on the project homepage, use [compare_cities.py](../../examples/compare_cities.py).
+[View the figures](../../docs/figures/) · [Methods and definitions](../../docs/methods.md)
