@@ -1,12 +1,10 @@
-# TC Health Risk
+# TC Health
 
-**Tropical cyclone winds, older adults and hospital resources in coastal China**
-
-[Zengjun Guo](https://zengjunguo.github.io/) · Peking University
+**Tropical cyclone risk and hospital resources in coastal China**
 
 [Quick start](#explore-a-city) · [City data](data/cities.csv) · [Notebook](examples/compare_cities.ipynb) · [Methods](docs/methods.md) · [Model workflows](workflows/) · [Figures](docs/figures/)
 
-Where do tropical cyclone winds put older residents and hospitals at risk, and how many physicians serve those cities? We compare exposure among residents aged 65 and older, potential damage to general hospitals and estimated physician supply across **52 coastal cities in China**. The analysis covers 2015–2024 and compares present climate with midcentury projections.
+TC Health maps where tropical cyclone winds expose older residents and threaten hospitals in **52 coastal cities in China**. It compares those risks with the distribution of physicians in general hospitals, from the 2015–2024 historical record to projected conditions at midcentury.
 
 ## Study design
 
@@ -39,7 +37,7 @@ With hospital assets and physician supply held at 2020 levels, **15 cities in th
 Open [cities.csv](data/cities.csv) in a spreadsheet, or install the Python package with the four English datasets included. Python 3.10 or later is required.
 
 ```bash
-python -m pip install git+https://github.com/ZengjunGuo/TC-Health-Risk.git
+python -m pip install git+https://github.com/ZengjunGuo/tc-health.git
 tc-health Shenzhen
 ```
 
@@ -80,7 +78,3 @@ print(models[["climate_model", "exposed_65plus", "hospital_loss_cny"]])
 Exposure counts residents aged 65 or older in cells where cyclone winds reach 17.2 m/s at least once during a year. Losses are model estimates of direct damage to general hospital fixed assets. Physician counts estimate staffing in those hospitals. [Data sources and definitions](docs/methods.md)
 
 The [underlying tables](data/analysis/) and [wind and impact models](workflows/) are available separately from the Python interface. Original tracks, hospital locations, yearbooks, boundaries and population rasters must be obtained from their providers. No separate redistribution license is included.
-
-## Related research
-
-[TC Lifeline Risk](https://github.com/ZengjunGuo/TC-Lifeline-Risk) compares physical damage with disruptions to commuting and electricity supply across 3,330 settlements worldwide.

@@ -3,7 +3,7 @@
 Install the package from GitHub with Python 3.10 or newer. The four tables ship with the package and work offline.
 
 ```bash
-python -m pip install git+https://github.com/ZengjunGuo/TC-Health-Risk.git
+python -m pip install git+https://github.com/ZengjunGuo/tc-health.git
 tc-health Shenzhen
 tc-health 440300 --period historical
 tc-health --period midcentury --csv > midcentury.csv

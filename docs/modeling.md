@@ -46,7 +46,7 @@ make validate-release PAPER_DATA=build/recomputed/analysis
 
 ## Run tests on a fresh checkout
 
-Python 3.12 is used in [continuous integration](https://github.com/ZengjunGuo/TC-Health-Risk/actions). To test the distributed data and synthetic hospital inputs locally, run the following.
+Python 3.12 is used in [continuous integration](https://github.com/ZengjunGuo/tc-health/actions). To test the distributed data and synthetic hospital inputs locally, run the following.
 
 ```bash
 python -m pip install -r workflows/environment/requirements-health-validation.txt

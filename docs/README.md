@@ -1,4 +1,4 @@
-# TC Health Risk guides
+# TC Health guides
 
 - [Figures](figures/) shows wind fields, station comparisons, exposure maps and climate scenarios.
 - [Python and command line](python.md) covers selecting a city, extracting return levels and working with new data.
